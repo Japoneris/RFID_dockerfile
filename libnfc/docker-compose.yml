@@ -1,0 +1,15 @@
+services:
+  libnfc:
+    build: .
+    image: libnfc
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./data:/data
+    # Default: print available tools and exit
+    # Run a tool directly, e.g.:
+    #   docker compose run libnfc nfc-list
+    #   docker compose run libnfc nfc-mfclassic r a u /data/mycard.mfd
+    #   docker compose run libnfc nfc-scan-device -v

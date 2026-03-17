@@ -1,0 +1,16 @@
+services:
+  mfcuk:
+    build: .
+    # USB passthrough for NFC reader (ACR122U, PN532, etc.)
+    privileged: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      # Mount a local data directory for saving output files (.mfd dumps, etc.)
+      - ./data:/data
+    working_dir: /data
+    # Override CMD to run a real attack, e.g.:
+    #   docker compose run mfcuk -C -R 0:A -v 2
+    # Or add the command directly in the `command:` key below:
+    # command: ["-C", "-R", "0:A", "-v", "2"]
+    stdin_open: true
+    tty: true

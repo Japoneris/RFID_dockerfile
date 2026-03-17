@@ -1,0 +1,10 @@
+services:
+  mfoc-hardnested:
+    build: .
+    image: mfoc-hardnested
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./dumps:/dumps

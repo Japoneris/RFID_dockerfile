@@ -1,0 +1,29 @@
+
+== libnfc tools ==
+  nfc-scan-device      Scan for connected NFC readers
+  nfc-list             List detected NFC targets (tags)
+  nfc-poll             Poll for first available NFC target
+
+  nfc-mfclassic        Read/write MIFARE Classic cards
+  nfc-mfultralight     Read/write MIFARE Ultralight cards
+  nfc-mfsetuid         Set UID on magic MIFARE Classic cards
+
+  nfc-barcode          Read NFC barcode (Tag-Talks-First)
+  nfc-jewel            Read/write Jewel tags
+  nfc-read-forum-tag3  Extract NDEF from NFC Forum Tag Type 3
+
+  nfc-emulate-tag        Emulate a NFC tag
+  nfc-emulate-uid        Emulate a NFC target with custom UID
+  nfc-emulate-forum-tag2 Emulate NFC Forum Tag Type 2
+  nfc-emulate-forum-tag4 Emulate NFC Forum Tag Type 4
+
+  nfc-relay            Relay attack tool
+  nfc-relay-picc       Relay tool for ISO14443-4
+  nfc-dep-initiator    D.E.P. initiator demo
+  nfc-dep-target       D.E.P. target demo
+
+  pn53x-diagnose       Run PN53x self-diagnostics
+  pn53x-tamashell      Interactive PN53x TAMA command shell
+  pn53x-sam            PN53x SAM communication demo
+
+Tip: nfc-<TAB><TAB> or pn53x-<TAB><TAB> to autocomplete

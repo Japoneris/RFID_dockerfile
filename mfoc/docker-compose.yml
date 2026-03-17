@@ -1,0 +1,12 @@
+services:
+  mfoc:
+    build: .
+    image: mfoc
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./dumps:/dumps
+      - ./data:/data:ro
+    command: ["-O", "/dumps/mycard.mfd"]
