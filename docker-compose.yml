@@ -1,0 +1,50 @@
+services:
+  libnfc:
+    build: ./libnfc
+    image: libnfc
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./data:/data
+    # Default: print available tools and exit
+    # Run a tool directly, e.g.:
+    #   docker compose run libnfc nfc-list
+    #   docker compose run libnfc nfc-mfclassic r a u /data/mycard.mfd
+    #   docker compose run libnfc nfc-scan-device -v
+
+  mfcuk:
+    build: ./mfcuk
+    image: mfcuk
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./data:/data
+    working_dir: /data
+    # Override CMD to run a real attack, e.g.:
+    #   docker compose run mfcuk -C -R 0:A -v 2
+
+  mfoc:
+    build: ./mfoc
+    image: mfoc
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./dumps:/dumps
+      - ./data:/data:ro
+    command: ["-O", "/dumps/mycard.mfd"]
+
+  mfoc-hardnested:
+    build: ./mfoc-hardnested
+    image: mfoc-hardnested
+    privileged: true
+    stdin_open: true
+    tty: true
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - ./dumps:/dumps
