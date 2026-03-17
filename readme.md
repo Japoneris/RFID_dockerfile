@@ -7,7 +7,7 @@ Here, you will find dockerfiles + compose for the main tools:
 - [mfoc](mfoc/README.md) — recover keys using the nested attack
 - [mfoc-hardnested](mfoc-hardnested/README.md) — recover keys using the hardnested attack
 - [mfcuk](mfcuk/README.md) — recover keys using the darkside attack
-- **libnfc** (`libnfc/`) — read, write, and format MIFARE Classic cards via `nfc-mfclassic`
+- [libnfc](libnfc/README.md) — read, write, and format MIFARE Classic cards via `nfc-mfclassic`
 
 > **Note:** These files are tested with an ACR122U reader. There is no guarantee for other hardware.
 > See [SETUP.md](SETUP.md) for driver setup and USB access configuration.
